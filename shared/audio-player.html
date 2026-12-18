@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WonderTales Audio Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{DEFAULT:'#6A35C4',dark:'#B794FF'},accent:'#FFB85C',card:{DEFAULT:'#FFFFFF',dark:'#241A3F'},line:{DEFAULT:'#E6D8FA',dark:'#3A2C66'},muted:{DEFAULT:'#6B5A8E',dark:'#B9A8DD'}},fontFamily:{heading:['Fredoka','sans-serif'],body:['Poppins','sans-serif']}}}};</script>
+</head>
+<body>
+<div data-component-root="player">
+  <div id="player"
+       class="fixed inset-x-0 bottom-0 z-20 hidden border-t-4 border-accent bg-card p-3 shadow-[0_-8px_22px_rgba(106,53,196,.18)] dark:bg-card-dark">
+    <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 sm:flex-nowrap">
+
+      <img id="pImg" src="" alt="" class="h-14 w-14 shrink-0 rounded-xl object-cover">
+
+
+      <div class="min-w-0 flex-1">
+        <p id="pLabel" class="text-xs font-semibold text-primary dark:text-primary-dark">Now playing</p>
+        <p id="pTitle" class="truncate font-heading text-lg font-semibold"></p>
+        <p id="pNote" class="hidden text-xs text-muted dark:text-muted-dark"></p>
+      </div>
+
+      <button id="pBack" aria-label="Back 15 seconds"
+              class="h-11 rounded-full border-2 border-line px-3 text-sm font-semibold dark:border-line-dark">↶ 15</button>
+      <button id="pPlay" aria-label="Play or pause"
+              class="h-14 w-14 shrink-0 rounded-full bg-accent text-xl font-bold text-[#3A2100] transition hover:scale-105">▶</button>
+      <button id="pFwd" aria-label="Forward 15 seconds"
+              class="h-11 rounded-full border-2 border-line px-3 text-sm font-semibold dark:border-line-dark">15 ↷</button>
+
+
+      <div class="flex w-full items-center gap-2 sm:w-1/3">
+        <span id="pCur" class="text-xs text-muted dark:text-muted-dark">00:00</span>
+        <input id="pSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"
+               class="flex-1 accent-primary dark:accent-primary-dark">
+        <span id="pDur" class="text-xs text-muted dark:text-muted-dark">00:00</span>
+      </div>
+
+      <button id="pClose" aria-label="Close player"
+              class="h-11 w-11 shrink-0 rounded-full border-2 border-line text-lg dark:border-line-dark">✕</button>
+    </div>
+  </div>
+
+
+  <audio id="audio" preload="metadata"></audio>
+</div>
+</body>
+</html>

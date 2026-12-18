@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WonderTales – Component Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{DEFAULT:'#6A35C4',dark:'#B794FF'},secondary:{DEFAULT:'#F1E6FF',dark:'#33265C'},accent:'#FFB85C',cream:{DEFAULT:'#FBF6FF',dark:'#171027'},ink:{DEFAULT:'#2A1650',dark:'#F3ECFF'},muted:{DEFAULT:'#6B5A8E',dark:'#B9A8DD'},card:{DEFAULT:'#FFFFFF',dark:'#241A3F'},line:{DEFAULT:'#E6D8FA',dark:'#3A2C66'}},fontFamily:{heading:['Fredoka','Noto Sans Khmer','Noto Sans SC','sans-serif'],body:['Poppins','Noto Sans Khmer','Noto Sans SC','sans-serif']}}}};</script>
+</head>
+<body class="min-h-screen bg-cream font-body text-ink transition-colors dark:bg-cream-dark dark:text-ink-dark">
+<div class="mx-auto max-w-[1200px] px-5 py-4">
+  <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Component preview · Header</p>
+</div>
+<div data-component-root="header">
+
+  <header class="sticky top-0 z-10 border-b-4 border-accent bg-card dark:bg-card-dark">
+    <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-5 py-3">
+
+
+      <a href="#home" class="mr-auto font-heading text-2xl font-semibold text-primary dark:text-primary-dark">✦ WonderTales</a>
+
+      <nav class="flex flex-wrap items-center gap-2">
+
+        <a href="#home" data-i18n="home"
+           class="rounded-full bg-primary px-5 py-2 font-medium text-white dark:bg-primary-dark dark:text-cream-dark">Home</a>
+
+
+        <select id="langSelect" aria-label="Language"
+                class="min-h-11 rounded-full border-2 border-line bg-card px-3 font-medium text-ink dark:border-line-dark dark:bg-card-dark dark:text-ink-dark">
+          <option value="en">English</option>
+          <option value="km">ខ្មែរ</option>
+          <option value="zh">中文</option>
+        </select>
+
+
+        <button id="themeBtn"
+                class="min-h-11 rounded-full border-[3px] border-primary px-4 font-semibold text-primary transition hover:bg-secondary dark:border-primary-dark dark:text-primary-dark dark:hover:bg-secondary-dark">
+          ☾ Dark
+        </button>
+      </nav>
+    </div>
+  </header>
+</div>
+<div class="mx-auto max-w-[1200px] px-5 py-8 text-sm text-muted">This is the standalone Header preview. The controls are wired on the complete homepage.</div>
+<script>document.getElementById('themeBtn')?.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.documentElement.classList.contains('dark')?'☀ Light':'☾ Dark'});</script>
+</body>
+</html>
